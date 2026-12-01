@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "timeframe": "D",
+  "generated_utc": "2026-11-30T00:00:02.594129+00:00",
+  "simulations": 5000,
+  "forecast": 5,
+  "total_pairs": 27,
+  "threshold_tau": 0.55,
+  "belief_expires_utc": "2026-12-01T00:00:05.405110+00:00",
+  "regime_distribution": {
+    "🔹 D NEUTRAL": 14,
+    "⚡ D STRONG MOMENTUM": 12,
+    "⏳ D CONSOLIDATION RANGE": 1
+  },
+  "belief": {
+    "passing_count": 1,
+    "no_edge_count": 26,
+    "no_edge_reasons": {
+      "edge_below_tau": 25,
+      "narrow_range": 1,
+      "degenerate": 0,
+      "other": 0
+    },
+    "passing": [
+      {
+        "pair": "NZDJPY",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 32.8,
+        "p_down": 67.2,
+        "confidence": 34.4,
+        "ann_drift_pct": -22.58,
+        "range_90_pct": 3.698,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.553,
+        "verdict": "DOWN"
+      }
+    ]
+  },
+  "strong_momentum": {
+    "count": 12,
+    "bullish": [
+      {
+        "pair": "GBPNZD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 65.8,
+        "p_down": 34.2,
+        "confidence": 31.6,
+        "ann_drift_pct": 11.41,
+        "range_90_pct": 2.055,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.5332,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "GBPAUD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 61.6,
+        "p_down": 38.4,
+        "confidence": 23.2,
+        "ann_drift_pct": 10.14,
+        "range_90_pct": 2.48,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4757,
+        "verdict": "NO_EDGE"
+      }
+    ],
+    "bearish": [
+      {
+        "pair": "NZDJPY",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 32.8,
+        "p_down": 67.2,
+        "confidence": 34.4,
+        "ann_drift_pct": -22.58,
+        "range_90_pct": 3.698,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.553,
+        "verdict": "DOWN"
+      },
+      {
+        "pair": "AUDJPY",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 34.2,
+        "p_down": 65.8,
+        "confidence": 31.6,
+        "ann_drift_pct": -21.16,
+        "range_90_pct": 3.651,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5332,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURGBP",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 34.9,
+        "p_down": 65.1,
+        "confidence": 30.2,
+        "ann_drift_pct": -6.88,
+        "range_90_pct": 1.192,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5235,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURJPY",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 35.2,
+        "p_down": 64.8,
+        "confidence": 29.6,
+        "ann_drift_pct": -18.19,
+        "range_90_pct": 3.268,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5193,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURCAD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 36.6,
+        "p_down": 63.4,
+        "confidence": 26.8,
+        "ann_drift_pct": -8.44,
+        "range_90_pct": 1.621,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURUSD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 36.6,
+        "p_down": 63.4,
+        "confidence": 26.8,
+        "ann_drift_pct": -10.89,
+        "range_90_pct": 2.195,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "NZDUSD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 37.2,
+        "p_down": 62.8,
+        "confidence": 25.6,
+        "ann_drift_pct": -15.26,
+        "range_90_pct": 3.185,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4919,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "NZDCAD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 37.3,
+        "p_down": 62.7,
+        "confidence": 25.4,
+        "ann_drift_pct": -12.8,
+        "range_90_pct": 2.705,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4905,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "AUDCAD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 39.1,
+        "p_down": 60.9,
+        "confidence": 21.8,
+        "ann_drift_pct": -11.45,
+        "range_90_pct": 2.59,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4664,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "AUDUSD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 39.8,
+        "p_down": 60.2,
+        "confidence": 20.4,
+        "ann_drift_pct": -13.79,
+        "range_90_pct": 3.138,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4572,
+        "verdict": "NO_EDGE"
+      }
+    ],
+    "pairs": [
+      {
+        "pair": "NZDJPY",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 32.8,
+        "p_down": 67.2,
+        "confidence": 34.4,
+        "ann_drift_pct": -22.58,
+        "range_90_pct": 3.698,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.553,
+        "verdict": "DOWN"
+      },
+      {
+        "pair": "AUDJPY",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 34.2,
+        "p_down": 65.8,
+        "confidence": 31.6,
+        "ann_drift_pct": -21.16,
+        "range_90_pct": 3.651,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5332,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "GBPNZD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 65.8,
+        "p_down": 34.2,
+        "confidence": 31.6,
+        "ann_drift_pct": 11.41,
+        "range_90_pct": 2.055,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.5332,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURGBP",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 34.9,
+        "p_down": 65.1,
+        "confidence": 30.2,
+        "ann_drift_pct": -6.88,
+        "range_90_pct": 1.192,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5235,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURJPY",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 35.2,
+        "p_down": 64.8,
+        "confidence": 29.6,
+        "ann_drift_pct": -18.19,
+        "range_90_pct": 3.268,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5193,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURCAD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 36.6,
+        "p_down": 63.4,
+        "confidence": 26.8,
+        "ann_drift_pct": -8.44,
+        "range_90_pct": 1.621,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "EURUSD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 36.6,
+        "p_down": 63.4,
+        "confidence": 26.8,
+        "ann_drift_pct": -10.89,
+        "range_90_pct": 2.195,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.5,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "NZDUSD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 37.2,
+        "p_down": 62.8,
+        "confidence": 25.6,
+        "ann_drift_pct": -15.26,
+        "range_90_pct": 3.185,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4919,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "NZDCAD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 37.3,
+        "p_down": 62.7,
+        "confidence": 25.4,
+        "ann_drift_pct": -12.8,
+        "range_90_pct": 2.705,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4905,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "GBPAUD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 61.6,
+        "p_down": 38.4,
+        "confidence": 23.2,
+        "ann_drift_pct": 10.14,
+        "range_90_pct": 2.48,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4757,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "AUDCAD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 39.1,
+        "p_down": 60.9,
+        "confidence": 21.8,
+        "ann_drift_pct": -11.45,
+        "range_90_pct": 2.59,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4664,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "AUDUSD",
+        "regime": "⚡ D STRONG MOMENTUM",
+        "direction": "DOWN",
+        "p_up": 39.8,
+        "p_down": 60.2,
+        "confidence": 20.4,
+        "ann_drift_pct": -13.79,
+        "range_90_pct": 3.138,
+        "posterior_argmax": "DOWN",
+        "posterior_value": 0.4572,
+        "verdict": "NO_EDGE"
+      }
+    ]
+  },
+  "currency_net_pairs": {
+    "all": {
+      "NZD": -7,
+      "JPY": 6,
+      "AUD": -5,
+      "USD": 5,
+      "CAD": 3,
+      "EUR": -3,
+      "GBP": 1,
+      "CHF": 0
+    },
+    "strong_momentum": {
+      "AUD": -4,
+      "EUR": -4,
+      "NZD": -4,
+      "CAD": 3,
+      "JPY": 3,
+      "USD": 3,
+      "GBP": 3
+    }
+  },
+  "flagged": [
+    {
+      "pair": "EURGBP",
+      "regime": "⚡ D STRONG MOMENTUM",
+      "direction": "DOWN",
+      "p_up": 34.9,
+      "p_down": 65.1,
+      "confidence": 30.2,
+      "ann_drift_pct": -6.88,
+      "range_90_pct": 1.192,
+      "posterior_argmax": "DOWN",
+      "posterior_value": 0.5235,
+      "verdict": "NO_EDGE",
+      "flag": "narrow_range"
+    }
+  ],
+  "note": "belief.posterior == prior: the producer-side regime likelihood is a uniform 1/3 (see prob_mc_segment.derive_belief), so belief carries no regime direction evidence. Direction here uses p_up vs p_down, the sole truth source. Values expire at belief_expires_utc."
+}

@@ -70,6 +70,12 @@ except ImportError:
     log_mc_observation = None
     resolve_pending_mc_observations = None
 
+# Optional daily audit report (read-only; never blocks the MC run).
+try:
+    from audit_report import write_audit_report
+except ImportError:
+    write_audit_report = None
+
 # ==========================================
 # 📄 YAML DATA LOADING (STRICT)
 # ==========================================
@@ -110,6 +116,24 @@ except Exception as e:
     sys.exit(1)
 
 MAX_HISTORY_FILES = mc_config.get("max_history_files", 100)
+
+# ── 周线异常周降权参数（仅作用于 W 侧样本生成；用 .get 兜底以兼容旧 YAML）──────
+WEEKLY_OUTLIER_DETECT = bool(mc_config.get("weekly_outlier_detect", True))
+WEEKLY_Z_THRESHOLD = float(mc_config.get("weekly_z_threshold", 2.5))
+WEEKLY_OUTLIER_WEIGHT = float(mc_config.get("weekly_outlier_weight", 0.3))
+WEEKLY_EXTREME_WEIGHT = float(mc_config.get("weekly_extreme_weight", 0.5))
+
+# 连续极端段判据（需求固定值，不做配置）
+WEEKLY_EXTREME_Z = 2.0        # 连续段内每周需超过的 |Z|
+WEEKLY_EXTREME_RUN = 4        # 连续周数
+# 局部基线滚动窗口（周）：52 ≈ 一年。用局部基线而非全局基线，
+# 避免 2022 等极端段自身抬高全局 std 从而"自我掩盖"。
+WEEKLY_ROLLING_WINDOW = 52
+WEEKLY_ROLLING_MIN_PERIODS = 26
+
+# 区间宽度合理性预警阈值（仅预警，不静默截断）
+W_RANGE_SIDE_WARN_PCT = 6.0   # 4 周单侧区间宽度
+W_ANN_VOL_WARN_PCT = 18.0     # 年化波动率
 
 
 # ==========================================
@@ -256,6 +280,58 @@ def fetch_data(pair: str) -> pd.DataFrame:
 # 🧠 MONTE CARLO ENGINE
 # ==========================================
 
+def weekly_outlier_weights(log_returns: np.ndarray):
+    """按滚动局部基线识别异常周 / 连续极端段，返回逐周权重与标记（仅 W 侧）。
+
+    规则（需求 §2）：
+      * 单周对数收益 r_t = ln(close_t / close_{t-1})
+      * 以滚动窗口(周)的局部均值/标准差计算 |Z| = |r_t − mean| / std
+      * |Z| > weekly_z_threshold      → weight = weekly_outlier_weight，is_outlier=True
+      * 连续 WEEKLY_EXTREME_RUN 周 |Z| > WEEKLY_EXTREME_Z → weight = weekly_extreme_weight，is_extreme=True
+      * 其余周                            → weight = 1.0
+
+    只降权、不删除：原始收益序列不被修改，权重默认 1.0。
+    ``weekly_outlier_detect=False`` 时权重恒 1.0、无任何标记（等价旧行为）。
+    """
+    n = int(log_returns.size)
+    weights = np.ones(n, dtype=float)
+    is_outlier = np.zeros(n, dtype=bool)
+    is_extreme = np.zeros(n, dtype=bool)
+
+    if n < 2:
+        return weights, is_outlier, is_extreme
+
+    series = pd.Series(log_returns)
+    rolling = series.rolling(
+        window=WEEKLY_ROLLING_WINDOW, min_periods=WEEKLY_ROLLING_MIN_PERIODS
+    )
+    rm = rolling.mean().to_numpy(dtype=float)
+    rs = rolling.std(ddof=0).to_numpy(dtype=float)
+    valid = np.isfinite(rm) & np.isfinite(rs) & (rs > 0.0)
+
+    z_abs = np.zeros(n, dtype=float)
+    z_abs[valid] = np.abs(log_returns[valid] - rm[valid]) / rs[valid]
+
+    if not WEEKLY_OUTLIER_DETECT:
+        return weights, is_outlier, is_extreme
+
+    is_outlier = valid & (z_abs > WEEKLY_Z_THRESHOLD)
+
+    # 连续 WEEKLY_EXTREME_RUN 周 |Z| > WEEKLY_EXTREME_Z → 整段标记为极端
+    extreme_flags = valid & (z_abs > WEEKLY_EXTREME_Z)
+    k = WEEKLY_EXTREME_RUN
+    if n >= k:
+        csum = np.concatenate([[0], np.cumsum(extreme_flags.astype(int))])
+        for i in range(n - k + 1):
+            if csum[i + k] - csum[i] == k:
+                is_extreme[i : i + k] = True
+
+    weights[is_outlier] = WEEKLY_OUTLIER_WEIGHT
+    weights[is_extreme] = WEEKLY_EXTREME_WEIGHT
+
+    return weights, is_outlier, is_extreme
+
+
 def run_mc(pair: str, day_str: str):
     lookback = TF_CFG["lookback"]
     forecast = TF_CFG["forecast"]
@@ -283,8 +359,29 @@ def run_mc(pair: str, day_str: str):
     # 从而保证每步模拟对数收益均值 == 历史样本对数收益均值。
     log_ret_mean = float(np.mean(log_returns))
     log_ret_var = float(np.var(log_returns))  # 总体方差 (ddof=0) = 每步 σ²
+
+    # ── 周线异常周降权（仅 W 侧）：只降权、不删除，保留完整时间序列 ──────────
+    # 权重默认 1.0；weekly_outlier_detect=False 时权重恒 1.0，
+    # 加权 mean/var 与 np.mean/np.var 逐位相等 → 行为与旧版完全一致。
+    weekly_quality = None
+    if TF == "W":
+        weights, is_outlier, is_extreme = weekly_outlier_weights(log_returns)
+        w_sum = float(np.sum(weights))
+        log_ret_mean = float(np.sum(weights * log_returns) / w_sum)
+        log_ret_var = float(np.sum(weights * (log_returns - log_ret_mean) ** 2) / w_sum)
+        weekly_quality = {
+            "detect_enabled": bool(WEEKLY_OUTLIER_DETECT),
+            "z_threshold": WEEKLY_Z_THRESHOLD,
+            "outlier_weight": WEEKLY_OUTLIER_WEIGHT,
+            "extreme_weight": WEEKLY_EXTREME_WEIGHT,
+            "sample_total": int(lookback),
+            "sample_eff": round(w_sum, 2),
+            "outlier_weeks": int(np.count_nonzero(is_outlier)),
+            "extreme_weeks": int(np.count_nonzero(is_extreme)),
+        }
+
     drift = (log_ret_mean + 0.5 * log_ret_var) * periods_year  # 年化算术漂移 μ
-    vol = float(np.std(log_returns) * np.sqrt(periods_year))
+    vol = float(np.sqrt(log_ret_var) * np.sqrt(periods_year))
     dt = 1 / periods_year
 
     seed_str = f"{pair}_{day_str}"
@@ -343,6 +440,22 @@ def run_mc(pair: str, day_str: str):
 
     dec = 3 if "JPY" in pair else 5
 
+    # 区间宽度合理性标注：只预警、不静默截断（仅 W 侧）
+    if weekly_quality is not None:
+        half_side_pct = max(upper - current, current - lower) / current * 100.0
+        if half_side_pct > W_RANGE_SIDE_WARN_PCT:
+            logger.warning(
+                "⚠️ WARN: W_RANGE_UNUSUALLY_WIDE pair=%s width=%.1f%%",
+                pair,
+                half_side_pct,
+            )
+        if vol * 100.0 > W_ANN_VOL_WARN_PCT:
+            logger.warning(
+                "⚠️ WARN: W_VOL_HIGH pair=%s ann_vol=%.1f%%",
+                pair,
+                vol * 100.0,
+            )
+
     distribution = build_distribution(
         final,
         simulations=SIMULATIONS,
@@ -351,7 +464,7 @@ def run_mc(pair: str, day_str: str):
         decimals=dec,
     )
 
-    return {
+    result = {
         "timeframe": TF,
         "pair": pair,
         "current_price": round(current, dec),
@@ -377,7 +490,11 @@ def run_mc(pair: str, day_str: str):
         "forecast": forecast,
         "simulations": SIMULATIONS,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-    }, True
+    }
+    # 仅 W 侧携带异常周降权元数据；D/M 记录保持不变
+    if weekly_quality is not None:
+        result["weekly_quality"] = weekly_quality
+    return result, True
 
 
 # ==========================================
@@ -510,6 +627,13 @@ def main():
         glob_pattern=f"mc_{TF}_all_pairs_*.json",
     )
     print(f"✅ Saved unified batch → {RESULTS_DIR / unified_filename}")
+
+    if write_audit_report:
+        try:
+            md_path, json_path = write_audit_report(batch_payload, RESULTS_DIR, now_str)
+            print(f"🧾 Audit written → {md_path}")
+        except Exception:
+            logger.exception("Daily MC audit report failed (non-fatal)")
 
     if resolve_pending_mc_observations:
         if resolved := resolve_pending_mc_observations(current_prices):
