@@ -20,13 +20,14 @@ monthly_forecast: 12 #24
 
 # Pairs List (Clean Symbols — Unique, Alphabetically Sorted)
 pairs:
+  - AUDCAD
   - AUDCHF
   - AUDJPY
   - AUDNZD
   - AUDUSD
-  - AUDCAD
   - CADCHF
   - CADJPY
+  - CHFJPY
   - EURAUD
   - EURCAD
   - EURCHF
