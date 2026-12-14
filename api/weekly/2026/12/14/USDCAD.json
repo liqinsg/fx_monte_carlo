@@ -1,0 +1,293 @@
+{
+  "timeframe": "W",
+  "pair": "USDCAD",
+  "current_price": 1.44178,
+  "ann_drift_pct": 3.47,
+  "ann_vol_pct": 14.34,
+  "range_90": [
+    1.35338,
+    1.54149
+  ],
+  "percentile_rank": 48.5,
+  "p_up": 51.5,
+  "p_down": 48.5,
+  "p_up_pct": 51.5,
+  "p_down_pct": 48.5,
+  "touch_upper_pct": 6.0,
+  "touch_lower_pct": 6.1,
+  "var_95": -0.0613,
+  "cvar_95": -0.0788,
+  "expected_price": 1.44548,
+  "regime": "\u23f3 W CONSOLIDATION RANGE",
+  "distribution": {
+    "source": "mc_terminal_paths",
+    "simulations": 5000,
+    "forecast": 4,
+    "student_t_df": 5,
+    "quantiles": {
+      "0.01": 1.31404,
+      "0.05": 1.35338,
+      "0.10": 1.37469,
+      "0.25": 1.4078,
+      "0.50": 1.44368,
+      "0.75": 1.48089,
+      "0.90": 1.51711,
+      "0.95": 1.54149,
+      "0.99": 1.60235
+    },
+    "mean": 1.44548,
+    "std": 0.05808,
+    "min": 1.21706,
+    "max": 1.77775,
+    "skew": 0.2878,
+    "kurtosis": 1.0518,
+    "degenerate": false
+  },
+  "lookback": 260,
+  "forecast": 4,
+  "simulations": 5000,
+  "generated_utc": "2026-12-14T14:10:58.437543+00:00",
+  "weekly_quality": {
+    "detect_enabled": true,
+    "z_threshold": 2.5,
+    "outlier_weight": 0.3,
+    "extreme_weight": 0.5,
+    "sample_total": 260,
+    "sample_eff": 254.8,
+    "outlier_weeks": 6,
+    "extreme_weeks": 0
+  },
+  "fib": {
+    "schema_version": "1.1.0",
+    "levels": {
+      "fib_0": 1.35338,
+      "fib_23.6": 1.397774,
+      "fib_38.2": 1.425238,
+      "fib_50": 1.447435,
+      "fib_61.8": 1.469632,
+      "fib_78.6": 1.501234,
+      "fib_100": 1.54149
+    },
+    "zones": [
+      {
+        "tag": "F0",
+        "label": "Deep Discount",
+        "ratio": [
+          0.0,
+          0.236
+        ],
+        "price": [
+          1.35338,
+          1.397774
+        ]
+      },
+      {
+        "tag": "F236",
+        "label": "Discount",
+        "ratio": [
+          0.236,
+          0.382
+        ],
+        "price": [
+          1.397774,
+          1.425238
+        ]
+      },
+      {
+        "tag": "F382",
+        "label": "Below Equilibrium",
+        "ratio": [
+          0.382,
+          0.5
+        ],
+        "price": [
+          1.425238,
+          1.447435
+        ]
+      },
+      {
+        "tag": "F5",
+        "label": "Above Equilibrium",
+        "ratio": [
+          0.5,
+          0.618
+        ],
+        "price": [
+          1.447435,
+          1.469632
+        ]
+      },
+      {
+        "tag": "F618",
+        "label": "Premium",
+        "ratio": [
+          0.618,
+          0.786
+        ],
+        "price": [
+          1.469632,
+          1.501234
+        ]
+      },
+      {
+        "tag": "F786",
+        "label": "Deep Premium",
+        "ratio": [
+          0.786,
+          1.0
+        ],
+        "price": [
+          1.501234,
+          1.54149
+        ]
+      }
+    ],
+    "current_zone": {
+      "tag": "F382",
+      "label": "Below Equilibrium",
+      "ratio": [
+        0.382,
+        0.5
+      ],
+      "price": [
+        1.425238,
+        1.447435
+      ],
+      "position_in_zone_pct": 74.5
+    },
+    "zone_index": 2,
+    "range_90_pct": 13.047,
+    "ratio_pos": 0.4699,
+    "breakout": false,
+    "degenerate": false,
+    "risk_model": {
+      "multiplier_k": 1.0,
+      "reason": "equilibrium_zone",
+      "min_width_gate_pct": 1.2
+    },
+    "labels": {
+      "fib_zone": "FIB F382 | Below Equilibrium",
+      "fib_position": "FIB 3/6 75% in F382",
+      "action": "BUY_LIMIT"
+    },
+    "fib_regime_label": "\ud83e\udded FIB F382 Below Equilibrium | \u23f3 W CONSOLIDATION RANGE"
+  },
+  "prob_bands": {
+    "schema_version": "1.2.0",
+    "method": "equal_probability_mass",
+    "band_count": 5,
+    "target_mass": 0.2,
+    "bands": [
+      {
+        "index": 0,
+        "tag": "Q0-20",
+        "price_lo": 1.21706,
+        "price_hi": 1.39676,
+        "prob_mass": 0.2
+      },
+      {
+        "index": 1,
+        "tag": "Q20-40",
+        "price_lo": 1.39676,
+        "price_hi": 1.42933,
+        "prob_mass": 0.2
+      },
+      {
+        "index": 2,
+        "tag": "Q40-60",
+        "price_lo": 1.42933,
+        "price_hi": 1.45856,
+        "prob_mass": 0.2
+      },
+      {
+        "index": 3,
+        "tag": "Q60-80",
+        "price_lo": 1.45856,
+        "price_hi": 1.49296,
+        "prob_mass": 0.2
+      },
+      {
+        "index": 4,
+        "tag": "Q80-100",
+        "price_lo": 1.49296,
+        "price_hi": 1.77775,
+        "prob_mass": 0.2
+      }
+    ],
+    "current": {
+      "index": 2,
+      "tag": "Q40-60",
+      "price_lo": 1.42933,
+      "price_hi": 1.45856,
+      "position_in_band_pct": 42.6
+    },
+    "band_index": 2,
+    "shape": {
+      "mean": 1.44548,
+      "median": 1.44368,
+      "mode": 1.44008,
+      "quantiles": {
+        "0.05": 1.35338,
+        "0.25": 1.4078,
+        "0.50": 1.44368,
+        "0.75": 1.48089,
+        "0.95": 1.54149
+      },
+      "skew": 0.2878,
+      "kurtosis": 1.0518,
+      "prob_below": 48.5,
+      "prob_above": 51.5
+    },
+    "degenerate": false,
+    "mode": "static_reference"
+  },
+  "belief": {
+    "schema_version": "1.2.0",
+    "states": [
+      "UP",
+      "DOWN",
+      "RANGE"
+    ],
+    "prior": {
+      "UP": 0.2317,
+      "DOWN": 0.2182,
+      "RANGE": 0.5502
+    },
+    "prior_source": "mc_p_up",
+    "evidence": [
+      {
+        "name": "regime",
+        "value": "\u23f3 W CONSOLIDATION RANGE",
+        "spread": 0.03,
+        "likelihood": {
+          "UP": 0.3333,
+          "DOWN": 0.3333,
+          "RANGE": 0.3333
+        }
+      }
+    ],
+    "likelihood": {
+      "UP": 0.3333,
+      "DOWN": 0.3333,
+      "RANGE": 0.3333
+    },
+    "posterior": {
+      "UP": 0.2317,
+      "DOWN": 0.2182,
+      "RANGE": 0.5501
+    },
+    "edge": {
+      "argmax": "RANGE",
+      "value": 0.5501,
+      "spread": 0.3184
+    },
+    "threshold_tau": 0.55,
+    "verdict": "RANGE",
+    "advisory": true,
+    "decay_half_life_h": 24.0,
+    "generated_utc": "2026-12-14T14:10:58.437543+00:00",
+    "expires_utc": "2026-12-15T14:10:58.437543+00:00",
+    "mode": "static_reference"
+  },
+  "date": "2026-12-14"
+}
