@@ -1,23 +1,23 @@
 {
   "timeframe": "D",
   "pair": "GBPUSD",
-  "current_price": 1.27619,
-  "ann_drift_pct": -17.88,
-  "ann_vol_pct": 5.13,
+  "current_price": 1.27691,
+  "ann_drift_pct": -18.62,
+  "ann_vol_pct": 5.1,
   "range_90": [
-    1.25685,
-    1.28587
+    1.25776,
+    1.28661
   ],
-  "percentile_rank": 70.7,
-  "p_up": 29.3,
-  "p_down": 70.7,
-  "p_up_pct": 29.3,
-  "p_down_pct": 70.7,
-  "touch_upper_pct": 8.4,
-  "touch_lower_pct": 5.7,
-  "var_95": -0.0152,
-  "cvar_95": -0.0186,
-  "expected_price": 1.27161,
+  "percentile_rank": 71.9,
+  "p_up": 28.1,
+  "p_down": 71.9,
+  "p_up_pct": 28.1,
+  "p_down_pct": 71.9,
+  "touch_upper_pct": 8.1,
+  "touch_lower_pct": 5.6,
+  "var_95": -0.015,
+  "cvar_95": -0.0184,
+  "expected_price": 1.27227,
   "regime": "\u26a1 D STRONG MOMENTUM",
   "distribution": {
     "source": "mc_terminal_paths",
@@ -25,38 +25,38 @@
     "forecast": 5,
     "student_t_df": 5,
     "quantiles": {
-      "0.01": 1.24957,
-      "0.05": 1.25685,
-      "0.10": 1.2602,
-      "0.25": 1.26596,
-      "0.50": 1.27174,
-      "0.75": 1.2774,
-      "0.90": 1.28287,
-      "0.95": 1.28587,
-      "0.99": 1.2933
+      "0.01": 1.25087,
+      "0.05": 1.25776,
+      "0.10": 1.26142,
+      "0.25": 1.26663,
+      "0.50": 1.27226,
+      "0.75": 1.27771,
+      "0.90": 1.28319,
+      "0.95": 1.28661,
+      "0.99": 1.294
     },
-    "mean": 1.27161,
-    "std": 0.009,
-    "min": 1.2311,
-    "max": 1.32253,
-    "skew": 0.0144,
-    "kurtosis": 0.5849,
+    "mean": 1.27227,
+    "std": 0.0089,
+    "min": 1.22458,
+    "max": 1.3243,
+    "skew": 0.0686,
+    "kurtosis": 1.1781,
     "degenerate": false
   },
   "lookback": 90,
   "forecast": 5,
   "simulations": 5000,
-  "generated_utc": "2026-12-23T05:51:59.084709+00:00",
+  "generated_utc": "2026-12-24T05:56:16.181182+00:00",
   "fib": {
     "schema_version": "1.1.0",
     "levels": {
-      "fib_0": 1.25685,
-      "fib_23.6": 1.263699,
-      "fib_38.2": 1.267936,
-      "fib_50": 1.27136,
-      "fib_61.8": 1.274784,
-      "fib_78.6": 1.27966,
-      "fib_100": 1.28587
+      "fib_0": 1.25776,
+      "fib_23.6": 1.264569,
+      "fib_38.2": 1.268781,
+      "fib_50": 1.272185,
+      "fib_61.8": 1.275589,
+      "fib_78.6": 1.280436,
+      "fib_100": 1.28661
     },
     "zones": [
       {
@@ -67,8 +67,8 @@
           0.236
         ],
         "price": [
-          1.25685,
-          1.263699
+          1.25776,
+          1.264569
         ]
       },
       {
@@ -79,8 +79,8 @@
           0.382
         ],
         "price": [
-          1.263699,
-          1.267936
+          1.264569,
+          1.268781
         ]
       },
       {
@@ -91,8 +91,8 @@
           0.5
         ],
         "price": [
-          1.267936,
-          1.27136
+          1.268781,
+          1.272185
         ]
       },
       {
@@ -103,8 +103,8 @@
           0.618
         ],
         "price": [
-          1.27136,
-          1.274784
+          1.272185,
+          1.275589
         ]
       },
       {
@@ -115,8 +115,8 @@
           0.786
         ],
         "price": [
-          1.274784,
-          1.27966
+          1.275589,
+          1.280436
         ]
       },
       {
@@ -127,8 +127,8 @@
           1.0
         ],
         "price": [
-          1.27966,
-          1.28587
+          1.280436,
+          1.28661
         ]
       }
     ],
@@ -140,14 +140,14 @@
         0.786
       ],
       "price": [
-        1.274784,
-        1.27966
+        1.275589,
+        1.280436
       ],
-      "position_in_zone_pct": 28.8
+      "position_in_zone_pct": 27.2
     },
     "zone_index": 4,
-    "range_90_pct": 2.274,
-    "ratio_pos": 0.6664,
+    "range_90_pct": 2.259,
+    "ratio_pos": 0.6638,
     "breakout": false,
     "degenerate": false,
     "risk_model": {
@@ -157,7 +157,7 @@
     },
     "labels": {
       "fib_zone": "FIB F618 | Premium",
-      "fib_position": "FIB 5/6 29% in F618",
+      "fib_position": "FIB 5/6 27% in F618",
       "action": "SELL_ZONE"
     },
     "fib_regime_label": "\ud83e\udded FIB F618 Premium | \u26a1 D STRONG MOMENTUM"
@@ -171,62 +171,62 @@
       {
         "index": 0,
         "tag": "Q0-20",
-        "price_lo": 1.2311,
-        "price_hi": 1.26404,
+        "price_lo": 1.22458,
+        "price_hi": 1.26489,
         "prob_mass": 0.2
       },
       {
         "index": 1,
         "tag": "Q20-40",
-        "price_lo": 1.26404,
-        "price_hi": 1.26943,
+        "price_lo": 1.26489,
+        "price_hi": 1.27001,
         "prob_mass": 0.2
       },
       {
         "index": 2,
         "tag": "Q40-60",
-        "price_lo": 1.26943,
-        "price_hi": 1.274,
+        "price_lo": 1.27001,
+        "price_hi": 1.27444,
         "prob_mass": 0.2
       },
       {
         "index": 3,
         "tag": "Q60-80",
-        "price_lo": 1.274,
-        "price_hi": 1.27922,
+        "price_lo": 1.27444,
+        "price_hi": 1.27954,
         "prob_mass": 0.2
       },
       {
         "index": 4,
         "tag": "Q80-100",
-        "price_lo": 1.27922,
-        "price_hi": 1.32253,
+        "price_lo": 1.27954,
+        "price_hi": 1.3243,
         "prob_mass": 0.2
       }
     ],
     "current": {
       "index": 3,
       "tag": "Q60-80",
-      "price_lo": 1.274,
-      "price_hi": 1.27922,
-      "position_in_band_pct": 42.0
+      "price_lo": 1.27444,
+      "price_hi": 1.27954,
+      "position_in_band_pct": 48.4
     },
     "band_index": 3,
     "shape": {
-      "mean": 1.27161,
-      "median": 1.27174,
-      "mode": 1.272,
+      "mean": 1.27227,
+      "median": 1.27226,
+      "mode": 1.27224,
       "quantiles": {
-        "0.05": 1.25685,
-        "0.25": 1.26596,
-        "0.50": 1.27174,
-        "0.75": 1.2774,
-        "0.95": 1.28587
+        "0.05": 1.25776,
+        "0.25": 1.26663,
+        "0.50": 1.27226,
+        "0.75": 1.27771,
+        "0.95": 1.28661
       },
-      "skew": 0.0144,
-      "kurtosis": 0.5849,
-      "prob_below": 70.7,
-      "prob_above": 29.3
+      "skew": 0.0686,
+      "kurtosis": 1.1781,
+      "prob_below": 71.9,
+      "prob_above": 28.1
     },
     "degenerate": false,
     "mode": "static_reference"
@@ -239,16 +239,16 @@
       "RANGE"
     ],
     "prior": {
-      "UP": 0.2501,
-      "DOWN": 0.6034,
-      "RANGE": 0.1465
+      "UP": 0.2427,
+      "DOWN": 0.6209,
+      "RANGE": 0.1364
     },
     "prior_source": "mc_p_up",
     "evidence": [
       {
         "name": "regime",
         "value": "\u26a1 D STRONG MOMENTUM",
-        "spread": 0.414,
+        "spread": 0.438,
         "likelihood": {
           "UP": 0.3333,
           "DOWN": 0.3333,
@@ -262,22 +262,22 @@
       "RANGE": 0.3333
     },
     "posterior": {
-      "UP": 0.2501,
-      "DOWN": 0.6034,
-      "RANGE": 0.1465
+      "UP": 0.2427,
+      "DOWN": 0.6209,
+      "RANGE": 0.1364
     },
     "edge": {
       "argmax": "DOWN",
-      "value": 0.6034,
-      "spread": 0.3533
+      "value": 0.6209,
+      "spread": 0.3782
     },
     "threshold_tau": 0.55,
     "verdict": "DOWN",
     "advisory": true,
     "decay_half_life_h": 24.0,
-    "generated_utc": "2026-12-23T05:51:59.084709+00:00",
-    "expires_utc": "2026-12-24T05:51:59.084709+00:00",
+    "generated_utc": "2026-12-24T05:56:16.181182+00:00",
+    "expires_utc": "2026-12-25T05:56:16.181182+00:00",
     "mode": "static_reference"
   },
-  "date": "2026-12-23"
+  "date": "2026-12-24"
 }
