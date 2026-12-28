@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "timeframe": "W",
+  "generated_utc": "2026-12-28T06:40:10.400425+00:00",
+  "simulations": 5000,
+  "forecast": 4,
+  "total_pairs": 28,
+  "threshold_tau": 0.55,
+  "belief_expires_utc": "2026-12-29T06:40:18.971855+00:00",
+  "regime_distribution": {
+    "🔹 W NEUTRAL": 16,
+    "⏳ W CONSOLIDATION RANGE": 8,
+    "⚡ W STRONG MOMENTUM": 4
+  },
+  "belief": {
+    "passing_count": 0,
+    "no_edge_count": 28,
+    "no_edge_reasons": {
+      "edge_below_tau": 23,
+      "narrow_range": 0,
+      "degenerate": 0,
+      "other": 5
+    },
+    "passing": []
+  },
+  "strong_momentum": {
+    "count": 4,
+    "bullish": [
+      {
+        "pair": "USDJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 62.9,
+        "p_down": 37.1,
+        "confidence": 25.8,
+        "ann_drift_pct": 9.86,
+        "range_90_pct": 8.004,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4932,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "CHFJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 62.7,
+        "p_down": 37.3,
+        "confidence": 25.4,
+        "ann_drift_pct": 9.38,
+        "range_90_pct": 8.079,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4905,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "GBPJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 61.6,
+        "p_down": 38.4,
+        "confidence": 23.2,
+        "ann_drift_pct": 9.3,
+        "range_90_pct": 8.074,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4757,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "AUDJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 60.8,
+        "p_down": 39.2,
+        "confidence": 21.6,
+        "ann_drift_pct": 9.41,
+        "range_90_pct": 8.727,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4651,
+        "verdict": "NO_EDGE"
+      }
+    ],
+    "bearish": [],
+    "pairs": [
+      {
+        "pair": "USDJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 62.9,
+        "p_down": 37.1,
+        "confidence": 25.8,
+        "ann_drift_pct": 9.86,
+        "range_90_pct": 8.004,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4932,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "CHFJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 62.7,
+        "p_down": 37.3,
+        "confidence": 25.4,
+        "ann_drift_pct": 9.38,
+        "range_90_pct": 8.079,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4905,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "GBPJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 61.6,
+        "p_down": 38.4,
+        "confidence": 23.2,
+        "ann_drift_pct": 9.3,
+        "range_90_pct": 8.074,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4757,
+        "verdict": "NO_EDGE"
+      },
+      {
+        "pair": "AUDJPY",
+        "regime": "⚡ W STRONG MOMENTUM",
+        "direction": "UP",
+        "p_up": 60.8,
+        "p_down": 39.2,
+        "confidence": 21.6,
+        "ann_drift_pct": 9.41,
+        "range_90_pct": 8.727,
+        "posterior_argmax": "UP",
+        "posterior_value": 0.4651,
+        "verdict": "NO_EDGE"
+      }
+    ]
+  },
+  "currency_net_pairs": {
+    "all": {
+      "JPY": -7,
+      "USD": 7,
+      "CHF": 5,
+      "CAD": -4,
+      "NZD": -4,
+      "AUD": 2,
+      "EUR": 1,
+      "GBP": 0
+    },
+    "strong_momentum": {
+      "JPY": -4,
+      "AUD": 1,
+      "CHF": 1,
+      "GBP": 1,
+      "USD": 1
+    }
+  },
+  "flagged": [],
+  "note": "belief.posterior == prior: the producer-side regime likelihood is a uniform 1/3 (see prob_mc_segment.derive_belief), so belief carries no regime direction evidence. Direction here uses p_up vs p_down, the sole truth source. Values expire at belief_expires_utc."
+}
